@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYTOOLPAGE</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+    <link rel="stylesheet" href="style.css">
+
+</head> 
+<body>
+
+    <!-- Aside 토글용 체크박스 -->
+    <input type="checkbox" id="aside-toggle" class="aside-toggle-checkbox">
+    <!-- Aside 토글 버튼 -->
+    <label for="aside-toggle" class="aside-toggle-button">☰</label>
+
+    <!-- Aside (사이드바) -->
+    <aside class="sidebar">
+        <h2>🛠️ MY TOOLS</h2>
+        
+        <section>
+            <h3>🌐 My 바로가기</h3>
+            <h4>학교</h4>
+            <ul>
+                <li><a href="https://www.hufs.ac.kr" target="_blank">외대홈피</a></li>
+                <li><a href="https://eclass.hufs.ac.kr" target="_blank">eClass</a></li>
+            </ul>
+            <h4>뉴스</h4>
+            <ul>
+                <li><a href="https://news.google.com" target="_blank">구글 뉴스</a></li>
+                <li><a href="https://www.naver.com" target="_blank">네이버</a></li>
+            </ul>
+            <h4>개발</h4>
+            <ul>
+                <li><a href="https://github.com" target="_blank">GitHub</a></li>
+                <li><a href="https://stackoverflow.com" target="_blank">Stack Overflow</a></li>
+            </ul>
+            <h4>추가하기</h4>
+            <ul id="link-list">
+                </ul>
+            <div class="add-link-form">
+                <input type="text" id="link-name" placeholder="이름 (예: 유튜브)" style="margin-bottom:5px;">
+                <input type="text" id="link-url" placeholder="URL (https://...)" style="margin-bottom:5px;">
+                <button id="add-link-btn" class="button" style="width:100%; padding: 0.5rem;">추가하기</button>
+            </div>
+        </section>
+
+        <section>
+            <h3>🔍검색 바로가기</h3>
+            <form action="https://search.naver.com/search.naver" method="get" target="_blank" class="search-form">
+                <input type="text" name="query" placeholder="네이버 검색">
+                <input type="submit" value="검색">
+            </form>
+            <form action="https://www.google.com/search" method="get" target="_blank" class="search-form">
+                <input type="text" name="q" placeholder="Google 검색">
+                <input type="submit" value="검색">
+            </form>
+            <form action="https://www.youtube.com/results" method="get" target="_blank" class="search-form">
+                <input type="text" name="search_query" placeholder="YouTube 검색">
+                <input type="submit" value="검색">
+            </form>
+        </section>
+    </aside>
+
+    <!-- 메인 컨텐츠 래퍼 -->
+    <div class="main-container">
+
+        <header>
+            <h1>MYTOOLPAGE</h1>
+            <p id="quote-display">생각만 하지 말고, 지금 바로 시작하세요.</p>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2>🎯 MY Words of the Day</h2>
+                <form id="goal-form">
+                    <input type="text" id="goal-input" placeholder="오늘의 가장 한마디를 적어보세요!">
+                    <button type="submit" class="button">저장</button> 
+                </form>
+                <div id="goal-container" style="display:none; align-items:center; justify-content:space-between; margin-top:10px;">
+                    <h3 id="goal-display" style="color:var(--primary-color); margin:0;"></h3>
+                    <button id="goal-edit-btn" class="button" style="background:#6c757d; font-size:0.8rem; padding:0.3rem 0.6rem;">수정</button>
+                </div>
+            </section>
+
+            <div class="content-grid">
+                <section class="card">
+                    <h3>📋 To Do List</h3>
+                    <form id="todo-form">
+                        <input type="text" id="todo-input" placeholder="할 일을 입력하고 엔터">
+                    </form>
+                    <ul id="todo-list" style="margin-top: 1rem;">
+                        </ul>
+                </section>
+
+                <section class="card">
+                    <h3>🗒️ 메모장</h3>
+                    <textarea id="memo-area" rows="10" placeholder="자유롭게 메모를 남겨보세요... (자동 저장됩니다)"></textarea>
+                </section>
+
+                <div class="card">
+                    <h3>⏳ D-Day</h3>
+                    <div style="border-bottom:1px solid #eee; padding-bottom:1rem; margin-bottom:1rem;">
+                        <input type="date" id="d-day-date">
+                        <input type="text" id="d-day-title" placeholder="일정 이름 (예: 중간고사)">
+                        <button id="d-day-save-btn" class="button" style="width:100%;">추가</button>
+                    </div>
+                    <ul id="d-day-list" style="list-style:none; padding:0;">
+                        </ul>
+                </div>
+
+                <div class="card">
+                    <h3>⏰ 실시간 시계</h3>
+                    <div id="clock" style="font-size: 2rem; font-weight: bold; text-align: center; padding-top: 2rem;">
+                        00:00:00
+                    </div>
+                </div>
+
+                <section class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <h3 style="margin:0;">⛅ 현재 날씨</h3>
+                    <button id="weather-setting-btn" class="button" style="padding: 2px 8px; font-size:0.8rem; background:#6c757d;">⚙️ 지역</button>
+                </div>
+
+                <div id="weather-loading" style="text-align:center; padding:1rem;">Loading...</div>
+
+                <div id="weather-content" style="display:none;">
+                    
+                    <div class="current-weather">
+                        <div id="cw-temp" style="font-size: 2rem; font-weight: bold; color:var(--primary-color);"></div>
+                        <div id="cw-desc" style="font-size: 1.2rem; font-weight: 500;"></div>
+                        <div id="cw-minmax" style="font-size: 0.9rem; color:#666;"></div>
+                    </div>
+
+                    <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+
+                    <div id="forecast-list" class="forecast-container">
+                        </div>
+                </div>
+
+                <div id="weather-input-area" style="display:none; margin-top:10px; border-top:1px solid #eee; padding-top:10px;">
+                    <input type="text" id="city-input" placeholder="도시명 (예: Seoul)" style="font-size:0.9rem;">
+                    <button id="city-save-btn" class="button" style="width:100%;">저장</button>
+                </div>
+            </section>
+            </div>
+
+            <section class="card" style="max-height: 700px;">
+                <h3>📅 달력 with note</h3>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h2 id="calendar-title">Running Calendar...</h2>
+                    <div>
+                        <button id="prev-month" class="button" style="padding:0.2rem 0.5rem;">&lt;</button>
+                        <button id="next-month" class="button" style="padding:0.2rem 0.5rem;">&gt;</button>
+                    </div>
+                </div>
+                <table class="calendar-table">
+                    <thead>
+                        <tr>
+                            <th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calendar-body">
+                        </tbody>
+                </table>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 MYTOOLPAGE</p>
+        </footer>
+
+    </div> <!-- .main-container 끝 -->
+
+    <script src="script.js"></script>
+</body>
+</html>
+
